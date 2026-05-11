@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tahi Food</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#top" aria-label="Tahi Food">
+      <span class="logo-mark">T</span>
+      <span>Tahi Food</span>
+    </a>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a href="#restaurants" data-i18n="navRestaurants">Рестораны</a>
+      <a href="#menu" data-i18n="navMenu">Меню</a>
+      <a href="#how" data-i18n="navHow">Как заказать</a>
+      <a href="#deals" data-i18n="navDeals">Комбо</a>
+      <a class="admin-nav-link" href="#admin" data-i18n="navAdmin" hidden>Админка</a>
+      <a href="#contacts" data-i18n="navContacts">Контакты</a>
+    </nav>
+    <div class="header-actions">
+      <button class="login-button" type="button" data-admin-login data-i18n="adminLogin">Вход</button>
+      <a class="header-action" href="#restaurants" data-i18n="navOrder">Заказать еду</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow" data-i18n="heroEyebrow">Доставка фастфуда</p>
+        <h1 data-i18n="heroTitle">Пицца, бургеры и закуски прямо к двери</h1>
+        <p class="hero-text" data-i18n="heroText">
+          Выбирай блюда из меню, добавляй их в корзину и оформляй доставку за пару минут.
+        </p>
+        <div class="language-switcher" aria-label="Выбор языка">
+          <button class="language-button active" type="button" data-lang="ru">RU</button>
+          <button class="language-button" type="button" data-lang="en">EN</button>
+          <button class="language-button" type="button" data-lang="uk">UA</button>
+        </div>
+        <div class="hero-actions">
+          <a class="button primary" href="#restaurants" data-i18n="heroPrimary">Открыть меню</a>
+          <a class="button secondary" href="#deals" data-i18n="heroSecondary">Смотреть комбо</a>
+        </div>
+      </div>
+
+      <div class="food-preview" aria-label="Популярные блюда">
+        <div class="food-plate main-plate">🍕</div>
+        <div class="floating-dish dish-one">🍔</div>
+        <div class="floating-dish dish-two">🍟</div>
+        <div class="delivery-note">
+          <p data-i18n="heroBadge">Среднее время доставки</p>
+          <strong data-i18n="heroTime">25 минут</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="section restaurants-section" id="restaurants">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="restaurantsEyebrow">Рестораны</p>
+          <h2 data-i18n="restaurantsTitle">Выбери ресторан</h2>
+        </div>
+        <p class="section-note" data-i18n="restaurantsNote">Меню ниже покажет блюда только из выбранного места.</p>
+      </div>
+
+      <div class="restaurant-grid" data-restaurant-grid></div>
+    </section>
+
+    <section class="restaurant-page" data-restaurant-page hidden>
+      <button class="back-button" type="button" data-back-to-restaurants>← Рестораны</button>
+      <div class="restaurant-page-hero">
+        <div>
+          <p class="eyebrow" data-restaurant-page-category></p>
+          <h1 data-restaurant-page-title></h1>
+          <p class="hero-text" data-restaurant-page-description></p>
+          <div class="restaurant-page-meta">
+            <span data-restaurant-page-time></span>
+            <span data-restaurant-page-count></span>
+          </div>
+        </div>
+        <div class="restaurant-page-picture" data-restaurant-page-image></div>
+      </div>
+
+      <div class="restaurant-toolbar">
+        <input type="search" data-menu-search placeholder="Найти блюдо" data-i18n-placeholder="searchPlaceholder" />
+        <div class="category-tabs" data-category-tabs></div>
+      </div>
+
+      <div class="section-heading restaurant-menu-heading">
+        <div>
+          <p class="eyebrow" data-i18n="menuEyebrow">Меню</p>
+          <h2 data-i18n="menuTitle">Популярная еда</h2>
+        </div>
+        <p class="section-note" data-i18n="menuNote">Нажми “Добавить”, чтобы собрать заказ.</p>
+      </div>
+      <div class="menu-grid" data-restaurant-menu-grid></div>
+
+      <div class="sticky-cart" data-sticky-cart hidden>
+        <div>
+          <strong data-sticky-cart-title>Корзина</strong>
+          <span data-sticky-cart-text></span>
+        </div>
+        <a class="button primary" href="#deals" data-i18n="cartCheckout">Оформить заказ</a>
+      </div>
+    </section>
+
+    <section class="section" id="menu">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="menuEyebrow">Меню</p>
+          <h2 data-i18n="menuTitle">Популярная еда</h2>
+          <p class="selected-restaurant" data-selected-restaurant></p>
+        </div>
+        <p class="section-note" data-i18n="menuNote">Нажми “Добавить”, чтобы собрать тестовую корзину.</p>
+      </div>
+
+      <div class="menu-grid" data-menu-grid></div>
+    </section>
+
+    <section class="section admin-section" id="admin" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="adminEyebrow">Админка</p>
+          <h2 data-i18n="adminTitle">Управление товарами</h2>
+        </div>
+        <p class="section-note" data-i18n="adminNote">Добавляй блюда, меняй цены и вставляй ссылку на картинку.</p>
+      </div>
+
+      <div class="admin-subsection">
+        <div class="section-heading compact-heading">
+          <div>
+            <p class="eyebrow" data-i18n="restaurantAdminEyebrow">Рестораны</p>
+            <h2 data-i18n="restaurantAdminTitle">Управление ресторанами</h2>
+          </div>
+          <p class="section-note" data-i18n="restaurantAdminNote">Создавай места, которые потом появятся в каталоге.</p>
+        </div>
+
+        <div class="admin-layout">
+          <form class="admin-form" data-restaurant-form>
+            <input type="hidden" name="id" />
+            <input type="text" name="title" required placeholder="Название ресторана" data-i18n-placeholder="restaurantTitlePlaceholder" />
+            <input type="text" name="category" required placeholder="Категория ресторана" data-i18n-placeholder="restaurantCategoryPlaceholder" />
+            <textarea name="description" required placeholder="Описание ресторана" data-i18n-placeholder="restaurantDescriptionPlaceholder"></textarea>
+            <input type="text" name="image" placeholder="Картинка: emoji или ссылка https://..." data-i18n-placeholder="adminImagePlaceholder" />
+            <input type="text" name="time" required placeholder="Время доставки" data-i18n-placeholder="restaurantTimePlaceholder" />
+            <div class="admin-actions">
+              <button type="submit" data-i18n="restaurantSave">Сохранить ресторан</button>
+              <button class="ghost-button" type="button" data-restaurant-reset data-i18n="adminReset">Очистить</button>
+            </div>
+          </form>
+
+          <div class="admin-list" data-restaurant-list></div>
+        </div>
+      </div>
+
+      <div class="admin-subsection">
+        <div class="section-heading compact-heading">
+          <div>
+            <p class="eyebrow" data-i18n="productAdminEyebrow">Товары</p>
+            <h2 data-i18n="productAdminTitle">Меню ресторанов</h2>
+          </div>
+        </div>
+
+      <div class="admin-layout">
+        <form class="admin-form" data-admin-form>
+          <input type="hidden" name="id" />
+          <input type="text" name="title" placeholder="Название блюда" aria-label="Название блюда" data-i18n-placeholder="adminTitlePlaceholder" />
+          <input type="text" name="category" placeholder="Категория" aria-label="Категория" data-i18n-placeholder="adminCategoryPlaceholder" />
+          <textarea name="description" placeholder="Описание" aria-label="Описание" data-i18n-placeholder="adminDescriptionPlaceholder"></textarea>
+          <input type="text" name="image" placeholder="Картинка: emoji или ссылка https://..." aria-label="Картинка" data-i18n-placeholder="adminImagePlaceholder" />
+          <input type="text" name="badge" placeholder="Бейдж: хит, новинка, скидка" data-i18n-placeholder="badgePlaceholder" />
+          <select name="restaurantId" aria-label="Ресторан" data-admin-restaurant-select></select>
+          <div class="admin-price-grid">
+            <input type="number" name="priceRu" min="0" placeholder="Цена ₽" aria-label="Цена ₽" />
+            <input type="number" name="priceEn" min="0" placeholder="Цена $" aria-label="Цена $" />
+            <input type="number" name="priceUk" min="0" placeholder="Цена ₴" aria-label="Цена ₴" />
+          </div>
+          <div class="admin-actions">
+            <button type="submit" data-i18n="adminSave">Сохранить товар</button>
+            <button class="ghost-button" type="button" data-admin-reset data-i18n="adminReset">Очистить</button>
+          </div>
+        </form>
+
+        <div class="admin-list" data-admin-list></div>
+      </div>
+
+      </div>
+
+      <div class="admin-orders">
+        <div class="section-heading compact-heading">
+          <div>
+            <p class="eyebrow" data-i18n="ordersEyebrow">Заказы</p>
+            <h2 data-i18n="ordersTitle">История заказов</h2>
+          </div>
+          <button class="ghost-button" type="button" data-clear-orders data-i18n="ordersClear">Очистить историю</button>
+        </div>
+        <div class="orders-list" data-orders-list></div>
+      </div>
+    </section>
+
+    <section class="section cart-section" id="deals">
+      <div>
+        <p class="eyebrow" data-i18n="dealsEyebrow">Комбо и корзина</p>
+        <h2 data-i18n="dealsTitle">Собери заказ</h2>
+        <p class="section-note" data-i18n="dealsText">
+          Сейчас это учебная корзина: она считает блюда и сумму, а позже мы подключим настоящую отправку заказа.
+        </p>
+      </div>
+
+      <aside class="cart-box" aria-label="Корзина">
+        <div class="cart-head">
+          <strong data-i18n="cartTitle">Корзина</strong>
+          <span data-cart-count>0</span>
+        </div>
+        <div class="cart-items" data-cart-items>
+          <p class="cart-empty" data-i18n="cartEmpty">Пока пусто. Добавь блюдо из меню.</p>
+        </div>
+        <div class="cart-summary">
+          <div class="cart-total">
+            <span data-i18n="cartSubtotal">Товары</span>
+            <strong data-cart-subtotal>0 ₽</strong>
+          </div>
+          <div class="cart-total">
+            <span data-i18n="cartDelivery">Доставка</span>
+            <strong data-cart-delivery>0 ₽</strong>
+          </div>
+          <div class="cart-total cart-total-final">
+            <span data-i18n="cartTotal">К оплате</span>
+            <strong data-cart-total>0 ₽</strong>
+          </div>
+          <p class="cart-hint" data-i18n="cartHint">Доставка бесплатная от 1200 ₽.</p>
+        </div>
+        <div class="cart-actions">
+          <button class="ghost-button cart-clear" type="button" data-clear-cart data-i18n="cartClear">Очистить</button>
+          <a class="button primary cart-button" href="#contacts" data-i18n="cartCheckout">Оформить заказ</a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section split" id="how">
+      <div class="section-heading">
+        <p class="eyebrow" data-i18n="howEyebrow">Инструкция</p>
+        <h2 data-i18n="howTitle">Как заказать еду</h2>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <span>1</span>
+          <p data-i18n="stepOne">Выбираешь блюда в меню.</p>
+        </div>
+        <div class="step">
+          <span>2</span>
+          <p data-i18n="stepTwo">Добавляешь их в корзину.</p>
+        </div>
+        <div class="step">
+          <span>3</span>
+          <p data-i18n="stepThree">Оставляешь имя, телефон и адрес.</p>
+        </div>
+        <div class="step">
+          <span>4</span>
+          <p data-i18n="stepFour">Мы готовим заказ и отправляем курьера.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contacts" id="contacts">
+      <div>
+        <p class="eyebrow" data-i18n="contactsEyebrow">Оформление</p>
+        <h2 data-i18n="contactsTitle">Данные для доставки</h2>
+        <p data-i18n="contactsText">Оставь контакты и адрес. В будущем эта форма сможет отправлять заказ прямо в Telegram или базу данных.</p>
+      </div>
+      <form class="request-form" data-order-form>
+        <input type="text" name="customerName" required placeholder="Ваше имя" aria-label="Ваше имя" data-i18n-placeholder="namePlaceholder" data-i18n-aria="namePlaceholder" />
+        <input type="tel" name="phone" required placeholder="Телефон" aria-label="Телефон" data-i18n-placeholder="phonePlaceholder" data-i18n-aria="phonePlaceholder" />
+        <input type="text" name="address" required placeholder="Адрес доставки" aria-label="Адрес доставки" data-i18n-placeholder="addressPlaceholder" data-i18n-aria="addressPlaceholder" />
+        <textarea name="comment" placeholder="Комментарий к заказу" aria-label="Комментарий к заказу" data-i18n-placeholder="commentPlaceholder" data-i18n-aria="commentPlaceholder"></textarea>
+        <p class="form-status" data-order-status aria-live="polite"></p>
+        <button type="button" data-i18n="formButton">Отправить заявку</button>
+      </form>
+    </section>
+  </main>
+
+  <div class="login-modal" data-login-modal hidden>
+    <form class="login-card" data-login-form>
+      <button class="modal-close" type="button" data-login-close aria-label="Закрыть">×</button>
+      <p class="eyebrow" data-i18n="loginEyebrow">Админ-доступ</p>
+      <h2 data-i18n="loginTitle">Вход в админку</h2>
+      <p data-i18n="loginText">Введите пароль администратора, чтобы менять товары на сайте.</p>
+      <input type="password" name="password" placeholder="Пароль" aria-label="Пароль" data-i18n-placeholder="loginPlaceholder" />
+      <span class="login-error" data-login-error hidden data-i18n="loginError">Неверный пароль</span>
+      <button type="submit" data-i18n="loginSubmit">Войти</button>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
